@@ -22,14 +22,17 @@ npm run dev
 Open the local URL printed by Vite. Use **URL scanner** or the quick scan on Overview. Example links you can try:
 
 - `https://example.com` — should have a low score
-- `http://paypal-security-check.com/verify` — should have a high score
-- `https://microsoft-login.secure-check.xyz` — should be flagged for suspicious patterns
+- `http://demo-microsoft-login.invalid/verify` — should have a high score
+- `https://microsoft-demo.invalid/verify` — should be flagged for suspicious patterns
 
 ## Load the Chrome extension
 
 1. Open `chrome://extensions` in Chrome and enable **Developer mode**.
 2. Choose **Load unpacked** and select this repository's `extension` folder.
-3. Visit a high-risk demo URL above. PhishGuard should redirect to its local warning page.
+3. Open the extension popup and use **Check a link**. It uses the same detector as the dashboard and shows the same score and reasons.
+4. To demo the automatic warning, visit `http://demo-microsoft-login.invalid/verify`. The `.invalid` address is reserved for testing. Reload PhishGuard in `chrome://extensions` after updating the files.
+
+Run `node --test` to check the shared detector and extension behavior with simulated Chrome APIs.
 
 The extension requests access to HTTP and HTTPS pages so it can inspect navigation before a site loads. Its history is kept in Chrome local storage. Remove the extension to revoke that access.
 

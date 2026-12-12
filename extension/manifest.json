@@ -1,10 +1,10 @@
 {
   "manifest_version": 3,
   "name": "PhishGuard — Link protection",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "On-device checks for suspicious URLs before they load.",
   "permissions": ["webNavigation", "tabs", "storage"],
   "host_permissions": ["http://*/*", "https://*/*"],
-  "background": { "service_worker": "service-worker.js" },
+  "background": { "service_worker": "service-worker.js", "type": "module" },
   "action": { "default_title": "PhishGuard status", "default_popup": "popup.html" }
 }

@@ -1,1 +1,14 @@
-const params=new URLSearchParams(location.search);const target=params.get('url')||'';document.querySelector('#risk').textContent=`${params.get('risk')||'—'} / 100`;document.querySelector('#target').textContent=target;document.querySelector('#back').onclick=()=>history.back();document.querySelector('#continue').onclick=()=>{if(/^https?:/i.test(target))location.replace(target)};
+import { inspectUrl } from './detector.js';
+import { renderReasons } from './render-result.js';
+
+const target = new URLSearchParams(location.search).get('url') || '';
+const result = /^https?:\/\//i.test(target) ? inspectUrl(target) : null;
+document.querySelector('#target').textContent = target;
+document.querySelector('#back').onclick = () => history.back();
+const proceed = document.querySelector('#continue');
+proceed.disabled = !result?.valid;
+if (result?.valid) {
+  document.querySelector('#risk').textContent = `${result.score} / 100`;
+  renderReasons(document.querySelector('#reasons'), result.factors);
+  proceed.onclick = () => location.replace(result.normalized);
+}
