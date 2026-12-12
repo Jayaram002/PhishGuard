@@ -1,41 +1,39 @@
-# PhishGuard
+# PhishGuard 1.3.1
 
-PhishGuard is a student project prototype for client-side detection of suspicious web links. It includes a responsive React dashboard and an optional Chrome extension that warns before opening links with high heuristic risk scores.
+A Chrome extension and private dashboard for checking phishing risk. The extension runs the trained URL classifier locally. The hosted dashboard adds DNS checks and streams Gemini replies through a private server.
 
-## Stack
+[Open the hosted dashboard](https://phishguard-jayaram-26.futurebarracuda16.chatgpt.site) · [Privacy and limitations](PRIVACY.md)
 
-- React 19.3 and Vite 8.4 for the dashboard
-- Plain CSS and Lucide icons
-- Chrome Extension Manifest V3 for navigation protection
-- Browser localStorage / chrome.storage.local for local scan history
-- Explainable URL feature extraction with a lightweight logistic scoring layer
+## Install in Chrome
 
-## Run the dashboard
+1. Download the repository ZIP and extract it.
+2. Open `chrome://extensions`, enable Developer mode and disable any older copy.
+3. Choose **Load unpacked** and select the **extension** directory containing manifest.json.
+4. Click PhishGuard and choose **Open Dashboard**. The right-click menu also opens this tab.
 
-Requires Node.js 20.19+ or 22.12+.
+Scan history, verdict filters, breakdowns, rescans and domain rules work in the extension. The extension dashboard and hosted dashboard have separate histories.
 
-```bash
-npm install
-npm run dev
+## Ask Gemini
+
+Sign in to the private dashboard with an authorized account. Refresh its tab after installing the extension and keep it open in the same Chrome profile. Select **Ask AI** on a scan or warning. Only a submitted question sends chat context. If the connection breaks, text already received remains visible. Local guidance appears when no answer arrives.
+
+## Run checks and build
+
+Use Node.js 22 or later and Bash. No npm dependencies are required.
+
+```sh
+npm test
+npm run build
+npm run validate
 ```
 
-Open the local URL printed by Vite. Use **URL scanner** or the quick scan on Overview. Example links you can try:
+The build copies the self-contained dashboard Worker to `dist/server/index.js`. For your own deployment, use a private, authenticated Worker host with Web Crypto and streaming support. Configure secret values outside Git. Set PG_SESSION_KEY to 32 cryptographically random bytes encoded in base64. GEMINI_API_KEY is optional when using a personal key through Connect Gemini. Access to a shared server key must be restricted to authorized users to prevent unwanted charges. Update the origin in extension/scan.js and both site match patterns in extension/manifest.json if hosting elsewhere.
 
-- `https://example.com` — should have a low score
-- `http://demo-microsoft-login.invalid/verify` — should have a high score
-- `https://microsoft-demo.invalid/verify` — should be flagged for suspicious patterns
+## Source guide
 
-## Load the Chrome extension
+- `extension/` contains the unpacked extension and trained URL model.
+- `worker/index.js` contains the deployed web client, model, DNS lookup and Gemini proxy.
+- `tests/` and `scripts/` cover scan scoring, chat transport, encrypted sessions, reply preservation and build validation.
+- `training/` contains the optional Python training and Flask prediction code from the original project. It requires a separate dataset and generated phishing_model.pkl. Neither is needed to install or run this extension.
 
-1. Open `chrome://extensions` in Chrome and enable **Developer mode**.
-2. Choose **Load unpacked** and select this repository's `extension` folder.
-3. Open the extension popup and use **Check a link**. It uses the same detector as the dashboard and shows the same score and reasons.
-4. To demo the automatic warning, visit `http://demo-microsoft-login.invalid/verify`. The `.invalid` address is reserved for testing. Reload PhishGuard in `chrome://extensions` after updating the files.
-
-Run `node --test` to check the shared detector and extension behavior with simulated Chrome APIs.
-
-The extension requests access to HTTP and HTTPS pages so it can inspect navigation before a site loads. Its history is kept in Chrome local storage. Remove the extension to revoke that access.
-
-## Scope and limitations
-
-This is a working educational prototype, not a production anti-phishing product. The score is a transparent heuristic model over URL features; it has no trained corpus, reputation feed, DNS certificate checks, or page-content analysis. Benign URLs can be flagged and harmful pages can pass. HTTPS alone does not mean a site is trustworthy. Do not enter real credentials on unfamiliar pages.
+Based on [Itsjust-dan/Phishguard](https://github.com/Itsjust-dan/Phishguard), distributed under the [MIT license](LICENSE).

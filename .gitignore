@@ -1,8 +1,33 @@
+# Secrets
+.env
+
+# Virtual environments
+.venv/
+.venv-1/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Large data (dataset.csv comes from UCI, urls_extra.csv from download_datasets.py)
+dataset.csv
+urls_extra.csv
+
+# Training output and test models
+training_output.txt
+phishing_model_eval.pkl
+
+# Editor settings
+.vscode/
+
+phishing_model_backup.pkl
+
+*.zip
+.env.*
+*.pem
+*.key
 node_modules/
 dist/
-.env
-.env.*
-!.env.example
-.DS_Store
-.sites-checkout/
-*.log
+.dev.vars*
+.wrangler/
+training/*.pkl

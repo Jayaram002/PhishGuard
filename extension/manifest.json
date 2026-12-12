@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "PhishGuard - Phishing Detector",
+  "version": "1.3.1",
+  "description": "Local phishing detection using a trained URL model and rules. Ask PhishGuard through your signed-in dashboard.",
+  "permissions": [
+    "tabs",
+    "storage",
+    "contextMenus"
+  ],
+  "host_permissions": [
+    "https://phishguard-jayaram-26.futurebarracuda16.chatgpt.site/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "minimum_chrome_version": "116",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://phishguard-jayaram-26.futurebarracuda16.chatgpt.site/*"
+      ],
+      "js": [
+        "assistant-bridge.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
