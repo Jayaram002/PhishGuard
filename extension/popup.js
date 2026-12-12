@@ -22,14 +22,7 @@ async function load(force = false) {
       );
     main.replaceChildren(el("p", "pulse", "Checking the address…"));
     if (!r || force) r = await send("scan", { url: r?.url || u.href, force });
-    const a = el("a", "", "♥ Support PhishGuard");
-    a.href = "https://github.com/sponsors/Itsjust-dan";
-    a.target = "_blank";
-    a.rel = "noreferrer";
-    main.replaceChildren(
-      details(r, () => load(true)),
-      a,
-    );
+    main.replaceChildren(details(r, () => load(true)));
   } catch (e) {
     main.replaceChildren(
       empty("Scan unavailable", e.message),
