@@ -1,0 +1,1 @@
+const params=new URLSearchParams(location.search);const target=params.get('url')||'';document.querySelector('#risk').textContent=`${params.get('risk')||'—'} / 100`;document.querySelector('#target').textContent=target;document.querySelector('#back').onclick=()=>history.back();document.querySelector('#continue').onclick=()=>{if(/^https?:/i.test(target))location.replace(target)};
